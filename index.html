@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们去过的地方</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0a0a0f; }
+body { display: flex; flex-direction: column; font-family: sans-serif; }
+.header { padding: 1.25rem 1.5rem 0.75rem; display: flex; align-items: baseline; gap: 12px; }
+.header h1 { font-size: 14px; font-weight: 400; color: #9fa09a; letter-spacing: 0.08em; }
+.header span { font-size: 12px; color: #3a3a35; }
+#map { flex: 1; min-height: 0; }
+.leaflet-tile { filter: grayscale(50%) brightness(0.55) saturate(0.6); }
+.leaflet-container { background: #0a0a0f; }
+
+.pc { font-family: sans-serif; }
+.pc-flag { font-size: 24px; margin-bottom: 6px; }
+.pc-name { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 2px; }
+.pc-date { font-size: 11px; color: #888; letter-spacing: 0.06em; margin-bottom: 8px; }
+.pc-line { font-size: 13px; color: #444; line-height: 1.65; margin-bottom: 10px; }
+.pc-link { font-size: 12px; color: #D85A30; text-decoration: none; font-weight: 500; }
+.pc-link:hover { text-decoration: underline; }
+.leaflet-popup-content-wrapper { border-radius: 10px; padding: 4px; }
+.leaflet-popup-content { margin: 12px 14px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>我们去过的地方</h1>
+  <span>点击红点</span>
+</div>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map', { zoomControl: true, scrollWheelZoom: true }).setView([25, 15], 2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap', maxZoom: 12
+}).addTo(map);
+
+const pin = (color) => L.divIcon({
+  html: `<div style="width:13px;height:13px;background:${color};border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4)"></div>`,
+  iconSize:[13,13], iconAnchor:[6,6], className:''
+});
+
+const places = [
+  {
+    latlng:[64.9,-19.0],
+    flag:'🇮🇸', name:'冰岛', date:'2026 · 07 · 24',
+    line:'水帘后面，彩虹在旁边。<br>她说喜欢你，我说喜欢你。',
+    href:'https://app.notion.com/p/3a77c544267981488ea0d19cf4325454'
+  }
+];
+
+places.forEach(p => {
+  L.marker(p.latlng, {icon: pin('#D85A30')}).addTo(map)
+    .bindPopup(`<div class="pc">
+      <div class="pc-flag">${p.flag}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-date">${p.date}</div>
+      <div class="pc-line">${p.line}</div>
+      <a class="pc-link" href="${p.href}">读这一天的故事 →</a>
+    </div>`, {closeButton:false, maxWidth:200});
+});
+</script>
+</body>
+</html>
